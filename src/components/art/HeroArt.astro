@@ -1,0 +1,219 @@
+---
+const step = 77.5;
+const startX = -310;
+
+function wavePath(baseY: number, amp: number, count = 22, close = true): string {
+	const d = [`M ${startX} ${baseY}`, `q ${step / 2} ${-amp} ${step} 0`];
+	for (let i = 1; i < count; i++) {
+		d.push(`t ${step} 0`);
+	}
+	if (close) {
+		d.push(`L ${startX + step * count} 620`, `L ${startX} 620 Z`);
+	}
+	return d.join(" ");
+}
+
+const waveBack = wavePath(386, 6);
+const waveMid = wavePath(418, 9);
+const waveFront = wavePath(456, 12);
+const waveDeep = wavePath(505, 14);
+const crestBack = wavePath(376, 6, 22, false);
+const crestMid = wavePath(407, 9, 22, false);
+---
+
+<svg
+	class="hero-svg"
+	viewBox="0 0 620 620"
+	role="img"
+	aria-labelledby="hero-art-title hero-art-desc"
+	xmlns="http://www.w3.org/2000/svg"
+>
+	<title id="hero-art-title">海边灯塔与落日</title>
+	<desc id="hero-art-desc">手绘风格的海边落日：太阳落在层叠的山与海之间，右侧礁石上立着一座橘白相间的灯塔，海浪缓慢起伏，几只海鸟从天空飞过。</desc>
+
+	<!-- 天空 -->
+	<rect width="620" height="620" fill="#F1D2AE" />
+	<path d="M0 0 H620 V190 Q430 236 0 186 Z" fill="#F4DABD" opacity=".7" />
+
+	<!-- 云与风的笔触 -->
+	<g fill="none" stroke="#FAEDD8" stroke-width="3" stroke-linecap="round" opacity=".85">
+		<path d="M46 118 H128" />
+		<path d="M66 129 H178" />
+		<path d="M326 78 H421" />
+		<path d="M348 89 H398" />
+		<path d="M84 246 H144" />
+		<path d="M512 128 H582" />
+		<path d="M528 139 H566" />
+	</g>
+
+	<!-- 落日与光晕 -->
+	<g class="sun-halo">
+		<circle cx="205" cy="212" r="150" fill="none" stroke="#D45B36" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="2 9" />
+		<circle cx="205" cy="212" r="121" fill="none" stroke="#D45B36" stroke-opacity=".34" stroke-width="1.5" />
+	</g>
+	<circle cx="205" cy="212" r="92" fill="#E26842" />
+	<circle cx="205" cy="212" r="92" fill="none" stroke="#C94F2D" stroke-width="2" stroke-opacity=".35" />
+	<path d="M151 168 A78 78 0 0 1 199 140" fill="none" stroke="#F5A37B" stroke-width="5" stroke-linecap="round" opacity=".8" />
+	<path d="M267 268 A78 78 0 0 1 234 288" fill="none" stroke="#F5A37B" stroke-width="4" stroke-linecap="round" opacity=".45" />
+
+	<!-- 远处的山 -->
+	<path d="M0 354 L52 322 Q68 308 86 324 L128 300 Q144 284 160 304 L208 330 L260 312 Q276 300 292 316 L352 350 L352 382 L0 382 Z" fill="#A4B39E" />
+	<path d="M0 374 L44 348 Q60 334 78 350 L120 330 Q136 318 152 334 L198 357 L242 342 Q254 334 266 346 L314 374 L314 398 L0 398 Z" fill="#708A77" />
+	<path d="M52 322 Q68 308 86 324 M128 300 Q144 284 160 304 M260 312 Q276 300 292 316" fill="none" stroke="#F1D2AE" stroke-width="2" stroke-linecap="round" opacity=".35" />
+
+	<!-- 海面 -->
+	<rect y="364" width="620" height="256" fill="#2D594F" />
+	<path d="M0 370 H372" stroke="#F0C996" stroke-width="2" opacity=".45" />
+
+	<!-- 落日倒影 -->
+	<g fill="#EE9A64">
+		<rect x="170" y="378" width="70" height="4" rx="2" opacity=".75" />
+		<rect x="184" y="390" width="42" height="4" rx="2" opacity=".65" />
+		<rect x="158" y="403" width="86" height="4" rx="2" opacity=".55" />
+		<rect x="180" y="417" width="46" height="4" rx="2" opacity=".45" />
+		<rect x="148" y="432" width="72" height="4" rx="2" opacity=".35" />
+		<rect x="186" y="450" width="38" height="4" rx="2" opacity=".28" />
+	</g>
+
+	<!-- 层叠海浪（缓慢起伏） -->
+	<g class="wave-slide wave-back">
+		<path d={waveBack} fill="#3E6E62" />
+		<path d={crestBack} fill="none" stroke="#B9CDBE" stroke-width="1.5" opacity=".4" />
+	</g>
+	<g class="wave-slide wave-mid">
+		<path d={waveMid} fill="#336257" />
+		<path d={crestMid} fill="none" stroke="#A9C2B3" stroke-width="1.5" opacity=".35" />
+	</g>
+	<g class="wave-slide wave-front">
+		<path d={waveFront} fill="#275046" />
+	</g>
+	<g class="wave-slide wave-deep">
+		<path d={waveDeep} fill="#1D3E36" />
+	</g>
+
+	<!-- 水面手绘短笔触 -->
+	<g stroke="#D7E0D2" stroke-width="2.2" stroke-linecap="round" opacity=".35" fill="none">
+		<path d="M46 404 q 16 -5 30 0" />
+		<path d="M78 442 q 20 -6 38 0" />
+		<path d="M28 482 q 18 -5 34 0" />
+		<path d="M236 470 q 14 -4 26 0" />
+		<path d="M322 418 q 16 -5 30 0" />
+		<path d="M356 494 q 18 -5 34 0" />
+	</g>
+
+	<!-- 近处的小帆船 -->
+	<g transform="translate(108 364)">
+		<path d="M-14 18 Q0 26 16 18 L11 26 Q0 31 -10 26 Z" fill="#1C3A31" />
+		<path d="M1 16 L1 -22 L18 10 Z" fill="#F7EBD5" />
+		<path d="M-2 16 L-2 -10 L-15 10 Z" fill="#E9D7B9" />
+		<path d="M1 -22 V16" stroke="#1C3A31" stroke-width="1.8" stroke-linecap="round" />
+		<path d="M-22 32 q 22 5 44 0" fill="none" stroke="#BFD1C2" stroke-width="1.6" stroke-linecap="round" opacity=".5" />
+	</g>
+
+	<!-- 灯塔光束 -->
+	<g class="beam-group">
+		<path class="beam beam-left" d="M 499 203 L 8 112 L 8 274 L 499 212 Z" fill="#F6C873" />
+		<path class="beam beam-right" d="M 501 203 L 620 158 L 620 244 L 501 212 Z" fill="#F6C873" />
+	</g>
+
+	<!-- 礁石 -->
+	<path d="M 348 620 L 350 566 Q 366 530 404 512 Q 428 474 464 456 L 500 414 Q 520 388 556 396 L 590 382 L 620 388 L 620 620 Z" fill="#1D3C33" />
+	<path d="M 404 512 Q 446 494 472 458 Q 496 426 520 400" fill="none" stroke="#547164" stroke-width="2" opacity=".65" />
+	<path d="M 432 556 Q 470 532 502 536 M 460 590 Q 506 566 552 572 M 534 470 Q 564 448 598 452" fill="none" stroke="#3A5B4E" stroke-width="2" stroke-linecap="round" opacity=".8" />
+	<path d="M 372 572 Q 390 550 404 548 M 390 602 Q 410 586 430 590" fill="none" stroke="#547164" stroke-width="2" stroke-linecap="round" opacity=".55" />
+
+	<!-- 礁石上的草 -->
+	<g fill="none" stroke="#7E9873" stroke-width="2.6" stroke-linecap="round">
+		<path d="M 374 552 q -4 -18 -12 -26 M 376 552 q 0 -22 4 -30 M 380 552 q 8 -14 16 -18" />
+		<path d="M 566 392 q -4 -16 -14 -22 M 570 392 q 2 -20 8 -26 M 574 392 q 10 -12 18 -14" />
+		<path d="M 452 470 q -2 -14 -10 -19 M 456 470 q 4 -16 10 -20" />
+	</g>
+	<g fill="#E26842">
+		<circle cx="362" cy="524" r="3" />
+		<circle cx="588" cy="368" r="2.6" />
+		<circle cx="446" cy="450" r="2.4" />
+	</g>
+
+	<!-- 守塔人的小屋 -->
+	<g>
+		<rect x="399" y="346" width="54" height="46" fill="#F5E8D1" stroke="#1C3A31" stroke-width="3" />
+		<path d="M 390 349 L 426 316 L 462 349 Z" fill="#D9562F" stroke="#1C3A31" stroke-width="3" stroke-linejoin="round" />
+		<rect x="440" y="318" width="8" height="21" fill="#1C3A31" />
+		<rect x="412" y="360" width="13" height="15" fill="#F4C36B" stroke="#1C3A31" stroke-width="2" />
+		<path d="M 418.5 360 V 375 M 412 367.5 H 425" stroke="#1C3A31" stroke-width="1.6" />
+		<rect x="439" y="362" width="10" height="12" fill="#F4C36B" stroke="#1C3A31" stroke-width="2" />
+		<path d="M 453 392 V 374 A 6 6 0 0 1 465 374 V 392 Z" fill="#1C3A31" />
+	</g>
+
+	<!-- 灯塔 -->
+	<g>
+		<!-- 塔身 -->
+		<path d="M 478 230 L 522 230 L 536 392 L 464 392 Z" fill="#F8EEDB" stroke="#1C3A31" stroke-width="3" stroke-linejoin="round" />
+		<path d="M 475.6 258 H 524.4 L 527.4 292 H 472.6 Z" fill="#D9562F" />
+		<path d="M 470.2 320 H 529.8 L 532.7 354 H 467.3 Z" fill="#D9562F" />
+		<path d="M 522 230 L 536 392 H 525 L 515 230 Z" fill="#1C3A31" opacity=".14" />
+		<path d="M 468 392 H 532" stroke="#1C3A31" stroke-width="3" />
+		<!-- 门与小窗 -->
+		<path d="M 493 392 V 368 A 7 7 0 0 1 507 368 V 392 Z" fill="#1C3A31" />
+		<circle cx="500" cy="304" r="6" fill="#F4C36B" stroke="#1C3A31" stroke-width="2.4" />
+		<path d="M 500 304 V 300 M 500 304 H 503.5" stroke="#1C3A31" stroke-width="1.4" stroke-linecap="round" />
+		<!-- 基座 -->
+		<rect x="458" y="389" width="84" height="13" rx="3" fill="#E7D9C0" stroke="#1C3A31" stroke-width="3" />
+		<path d="M 470 402 H 530" stroke="#1C3A31" stroke-width="3" stroke-linecap="round" />
+		<!-- 回廊栏杆 -->
+		<g stroke="#1C3A31" stroke-width="2.4" stroke-linecap="round">
+			<path d="M 466 210 H 534" />
+			<path d="M 468 210 V 222 M 477 210 V 222 M 486 210 V 222 M 495 210 V 222 M 505 210 V 222 M 514 210 V 222 M 523 210 V 222 M 532 210 V 222" />
+		</g>
+		<rect x="461" y="220" width="78" height="11" rx="3" fill="#1C3A31" />
+		<!-- 灯室 -->
+		<rect x="480" y="186" width="40" height="36" fill="#F5C66B" stroke="#1C3A31" stroke-width="3" />
+		<path d="M 493 186 V 222 M 507 186 V 222 M 480 204 H 520" stroke="#1C3A31" stroke-width="2" opacity=".8" />
+		<circle class="lamp-glow" cx="500" cy="204" r="44" fill="#F8D489" />
+		<!-- 塔顶 -->
+		<path d="M 474 187 L 500 156 L 526 187 Z" fill="#1C3A31" stroke="#1C3A31" stroke-width="2" stroke-linejoin="round" />
+		<path d="M 484 182 Q 497 170 509 164" fill="none" stroke="#5B7A6C" stroke-width="2" stroke-linecap="round" opacity=".8" />
+		<path d="M 500 156 V 138" stroke="#1C3A31" stroke-width="2.6" stroke-linecap="round" />
+		<circle cx="500" cy="135" r="4.5" fill="#D9562F" stroke="#1C3A31" stroke-width="2" />
+	</g>
+
+	<!-- 灯塔脚下的石阶 -->
+	<g fill="none" stroke="#D8C7A9" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" opacity=".75">
+		<path d="M 466 400 Q 448 414 438 436 Q 430 454 414 470" />
+	</g>
+
+	<!-- 飞鸟 -->
+	<g transform="translate(88 92) scale(1.05)">
+		<g class="bird bird-1"><path d="M -13 0 Q -6 -9 0 0 Q 6 -9 13 0" /></g>
+	</g>
+	<g transform="translate(142 68) scale(.8)">
+		<g class="bird bird-2"><path d="M -13 0 Q -6 -9 0 0 Q 6 -9 13 0" /></g>
+	</g>
+	<g transform="translate(336 104) scale(.9)">
+		<g class="bird bird-3"><path d="M -13 0 Q -6 -9 0 0 Q 6 -9 13 0" /></g>
+	</g>
+	<g transform="translate(378 76) scale(.68)">
+		<g class="bird bird-4"><path d="M -13 0 Q -6 -9 0 0 Q 6 -9 13 0" /></g>
+	</g>
+	<g transform="translate(286 142) scale(.58)">
+		<g class="bird bird-5"><path d="M -13 0 Q -6 -9 0 0 Q 6 -9 13 0" /></g>
+	</g>
+
+	<!-- 前景礁石与浪花 -->
+	<path d="M 0 620 L 0 566 Q 34 552 64 566 Q 94 574 112 600 L 126 620 Z" fill="#1C3A31" />
+	<g fill="none" stroke="#BFD0C0" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+		<path d="M 84 592 Q 100 584 114 592" />
+		<path d="M 58 606 Q 74 598 88 606" />
+	</g>
+	<g fill="none" stroke="#7E9873" stroke-width="2.6" stroke-linecap="round">
+		<path d="M 30 562 q -4 -16 -12 -22 M 34 562 q 2 -18 8 -24 M 38 562 q 10 -12 18 -15" />
+	</g>
+	<circle cx="19" cy="538" r="3" fill="#E26842" />
+	<circle cx="47" cy="544" r="2.4" fill="#E26842" />
+
+	<!-- 角落印记 -->
+	<g opacity=".78">
+		<rect x="558" y="34" width="34" height="34" rx="4" fill="none" stroke="#C94F2D" stroke-width="2" transform="rotate(5 575 51)" />
+		<text x="575" y="57" text-anchor="middle" font-size="19" font-weight="700" fill="#C94F2D" transform="rotate(5 575 51)" font-family="'Noto Serif SC','Songti SC','STSong',serif">屿</text>
+	</g>
+</svg>

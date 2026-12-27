@@ -1,0 +1,15 @@
+---
+import WorkHarbor from "./WorkHarbor.astro";
+import WorkLighthouse from "./WorkLighthouse.astro";
+import WorkMountain from "./WorkMountain.astro";
+
+interface Props {
+	slug: string;
+}
+
+const { slug } = Astro.props;
+
+const Art = slug === "shan-zhong-yi-ri" ? WorkMountain : slug === "yu-huo-wan-shi" ? WorkHarbor : WorkLighthouse;
+---
+
+<Art />

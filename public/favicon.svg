@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<rect width="64" height="64" rx="14" fill="#f4eddf"/>
+	<rect x="8" y="8" width="48" height="48" rx="10" fill="#d9562f"/>
+	<rect x="11.5" y="11.5" width="41" height="41" rx="7" fill="none" stroke="#fbf2e2" stroke-opacity=".4" stroke-width="2"/>
+	<text x="32" y="45" text-anchor="middle" font-size="35" font-weight="700" fill="#fbf2e2" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif">屿</text>
+</svg>

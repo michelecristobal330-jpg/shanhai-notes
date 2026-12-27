@@ -1,0 +1,40 @@
+---
+import { href } from "../utils/site-url";
+
+interface Props {
+	active?: "works" | "journal" | "";
+}
+
+const { active = "" } = Astro.props;
+
+const navItems = [
+	{ key: "works", no: "01", label: "作品", url: href("/#works") },
+	{ key: "journal", no: "02", label: "手记", url: href("/#journal") },
+	{ key: "about", no: "03", label: "关于", url: href("/#about") },
+] as const;
+---
+
+<header class="site-header">
+	<div class="header-inner">
+		<a class="brand" href={href("/")} aria-label="山海手记 · 返回首页">
+			<span class="brand-seal" aria-hidden="true">屿</span>
+			<span class="brand-text">
+				<span class="brand-name">山海手记</span>
+				<span class="brand-en">SHANHAI NOTES</span>
+			</span>
+		</a>
+		<nav class="site-nav" aria-label="主导航">
+			{
+				navItems.map((item) => (
+					<a
+						class:list={["nav-link", { "is-active": active === item.key }]}
+						href={item.url}
+					>
+						<span class="nav-no" aria-hidden="true">{item.no}</span>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

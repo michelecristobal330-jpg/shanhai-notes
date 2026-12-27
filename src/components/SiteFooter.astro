@@ -1,0 +1,35 @@
+---
+import { href } from "../utils/site-url";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="site-footer">
+	<div class="container footer-inner">
+		<div class="footer-top">
+			<div class="footer-brand">
+				<span class="brand-seal" aria-hidden="true">屿</span>
+				<div>
+					<p class="footer-brand-name">山海手记</p>
+					<p class="footer-tagline">在山海之间，记录日常。 · 阿屿的独立设计博客</p>
+				</div>
+			</div>
+			<nav class="footer-nav" aria-label="页脚导航">
+				<a href={href("/#works")}>作品展</a>
+				<a href={href("/#journal")}>行旅手记</a>
+				<a href={href("/#about")}>关于阿屿</a>
+				<a href={href("/#top")}>回到顶部 ↑</a>
+			</nav>
+		</div>
+		<div class="footer-bottom">
+			<span>© {year} 阿屿 · 山海手记。文与画皆为原创，转载请先联系。</span>
+			<span class="footer-note">AI 辅助创作 · 教学示例</span>
+			<span>
+				基于开源主题
+				<a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener noreferrer">Fuwari</a>
+				构建 ·
+				<a href="https://github.com/saicaca/fuwari/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+			</span>
+		</div>
+	</div>
+</footer>

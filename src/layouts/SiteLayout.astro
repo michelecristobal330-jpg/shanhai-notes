@@ -1,0 +1,57 @@
+---
+import "../styles/shanhai.css";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { href } from "../utils/site-url";
+
+interface Props {
+	title?: string;
+	description?: string;
+	active?: "works" | "journal" | "";
+	ogType?: "website" | "article";
+}
+
+const {
+	title,
+	description = "山海手记是阿屿的独立设计博客。在这里，用原创插画与文字记录海边的潮汐、山里的雾和路上的灯火。",
+	active = "",
+	ogType = "website",
+} = Astro.props;
+
+const fullTitle = title ? `${title} · 山海手记` : "山海手记 · 在山海之间，记录日常。";
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content="阿屿" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#f4eddf" />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+		<link rel="alternate" type="application/rss+xml" title="山海手记" href={href("/rss.xml")} />
+
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="山海手记" />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={description} />
+	</head>
+	<body id="top">
+		<a class="skip-link" href="#main">跳到主要内容</a>
+		<SiteHeader active={active} />
+		<main id="main">
+			<slot />
+		</main>
+		<SiteFooter />
+	</body>
+</html>

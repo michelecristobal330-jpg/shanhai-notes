@@ -1,0 +1,114 @@
+---
+import type { GetStaticPaths } from "astro";
+import WorkArt from "../../components/art/WorkArt.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { formatCnDate, works, type Work } from "../../data/works";
+import { getSortedPosts } from "../../utils/content-utils";
+import { href } from "../../utils/site-url";
+
+export const getStaticPaths = (async () => {
+	return works.map((work, index) => ({
+		params: { slug: work.slug },
+		props: {
+			work,
+			prev: works[(index - 1 + works.length) % works.length] as Work,
+			next: works[(index + 1) % works.length] as Work,
+		},
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	work: Work;
+	prev: Work;
+	next: Work;
+}
+
+const { work, prev, next } = Astro.props;
+
+const posts = await getSortedPosts();
+const related = posts.find((post) => post.slug === work.journalSlug);
+const relatedDate = related ? formatCnDate(new Date(related.data.published)) : "";
+const relatedMinutes = related
+	? (await related.render()).remarkPluginFrontmatter.minutes
+	: 0;
+---
+
+<SiteLayout title={`《${work.title}》· 作品`} description={work.summary} active="works">
+	<article class="detail-page">
+		<div class="container">
+			<nav class="crumbs" aria-label="面包屑">
+				<a href={href("/#works")}>← 返回作品展</a>
+				<span class="slash" aria-hidden="true">/</span>
+				<span>作品 {work.no}</span>
+			</nav>
+
+			<div class="work-detail-grid">
+				<div class="work-detail-art">
+					<div class="art-frame">
+						<WorkArt slug={work.slug} />
+					</div>
+					<div class="art-frame-caption">
+						<span>《{work.title}》 · {work.size}</span>
+						<span>{work.medium} · {work.year}</span>
+					</div>
+				</div>
+
+				<div class="work-detail-info">
+					<p class="kicker">Work {work.no} · {work.cnNo}</p>
+					<h1 class="detail-title">{work.title}</h1>
+					<p class="detail-en">{work.enTitle}</p>
+					<p class="detail-tagline">“{work.tagline}”</p>
+
+					<div class="detail-prose">
+						{work.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+					</div>
+
+					<dl class="meta-list">
+						<div>
+							<dt>年份</dt>
+							<dd>{work.year}</dd>
+						</div>
+						<div>
+							<dt>地点</dt>
+							<dd>{work.place}</dd>
+						</div>
+						<div>
+							<dt>媒介</dt>
+							<dd>{work.medium}</dd>
+						</div>
+						<div>
+							<dt>系列</dt>
+							<dd>{work.size}</dd>
+						</div>
+					</dl>
+
+					{
+						related && (
+							<a class="related-post" href={href(`/posts/${related.slug}/`)}>
+								<span class="related-label">同程游记 · FIELD NOTE</span>
+								<span class="related-title">
+									<span>《{related.data.title}》</span>
+									<span class="arrow" aria-hidden="true">→</span>
+								</span>
+								<span class="related-meta">
+									{relatedDate} · {work.place} · 约 {relatedMinutes} 分钟读完
+								</span>
+							</a>
+						)
+					}
+				</div>
+			</div>
+
+			<nav class="work-pager" aria-label="作品导航">
+				<a class="pager-link" href={href(`/works/${prev.slug}/`)}>
+					<span class="pager-dir">← 上一件</span>
+					<span class="pager-title">《{prev.title}》</span>
+				</a>
+				<a class="pager-link pager-next" href={href(`/works/${next.slug}/`)}>
+					<span class="pager-dir">下一件 →</span>
+					<span class="pager-title">《{next.title}》</span>
+				</a>
+			</nav>
+		</div>
+	</article>
+</SiteLayout>
