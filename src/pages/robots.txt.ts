@@ -1,10 +1,13 @@
 import type { APIRoute } from "astro";
 
+const rawBase = import.meta.env.BASE_URL || "/";
+const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
+
 const robotsTxt = `
 User-agent: *
-Disallow: /_astro/
+Disallow: ${base}_astro/
 
-Sitemap: ${new URL("sitemap-index.xml", import.meta.env.SITE).href}
+Sitemap: ${new URL(`${base}sitemap-index.xml`, import.meta.env.SITE).href}
 `.trim();
 
 export const GET: APIRoute = () => {
